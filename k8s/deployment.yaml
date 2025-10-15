@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+name: voting-web
+spec:
+replicas: 1
+selector:
+matchLabels:
+app: voting-web
+template:
+metadata:
+labels:
+app: voting-web
+spec:
+containers:
+- name: web
+image: <your-docker-repo>/voting-web:latest
+ports:
+- containerPort: 5000
+env:
+- name: DATABASE_URL
+valueFrom:
+secretKeyRef:
+name: voting-secret
+key: DATABASE_URL
+- name: SECRET_KEY
+valueFrom:
+secretKeyRef:
+name: voting-secret
+key: SECRET_KEY
